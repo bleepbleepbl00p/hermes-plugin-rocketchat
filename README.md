@@ -185,6 +185,7 @@ platforms:
 |---|---|---|
 | `ROCKETCHAT_REPLY_MODE` | `off` | `thread` keeps channel and group conversations, including clarification prompts, in one thread; DMs always stay flat |
 | `ROCKETCHAT_REACTIONS` | `true` | 👀 while working, ✅ or ❌ when done, on the triggering message |
+| `ROCKETCHAT_BUTTONS` | `true` | Tap-to-answer buttons on command-approval prompts and single-choice clarify questions; typed replies keep working |
 | `ROCKETCHAT_THREAD_CONTEXT_MAX_CHARS` | `20000` | Thread history added to the bot's first turn in a thread (4 096–100 000) |
 | `ROCKETCHAT_TOPIC_SYNC` | `false` | Mirror Hermes session titles to room topics and accept trusted `/title` writes |
 | `ROCKETCHAT_HOME_CHANNEL` | | Room ID for cron and notification delivery |
@@ -269,6 +270,7 @@ never an administrator token.
 | Threads | Channel and group replies, clarifications and status messages stay under one root in `thread` mode; DMs stay flat; first turn in a thread gets the newest replies as context |
 | Media | Attachment download (including object-storage redirects), voice → MP3 via ffmpeg, uploads through `rooms.media` + `rooms.mediaConfirm`, cron deliveries with attachments |
 | Reactions | 👀 / ✅ / ❌ with idempotent `shouldReact` |
+| Approval and clarify buttons | Message-attachment buttons that send the same bare word or option number a user could type, so the gateway's authorization and typed-reply handling apply unchanged; answered, expired and pre-restart cards are re-posted without buttons |
 | Typing indicator | `user-activity` with the identity the workspace expects, thread-aware |
 | Topic sync | Optional, default off, trusted writers only |
 | Slash commands | Hermes commands at position 0; Rocket.Chat-native commands forwarded only when allowlisted |

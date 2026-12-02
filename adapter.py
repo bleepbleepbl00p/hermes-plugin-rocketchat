@@ -18,6 +18,7 @@ from gateway.config import Platform
 from gateway.platforms.base import BasePlatformAdapter, SendResult, utf16_len
 from gateway.platforms.helpers import MessageDeduplicator
 
+from .buttons import ButtonsMixin
 from .ddp import DdpTransportMixin
 from .helpers import (
     INBOUND_DEDUP_MAX_ENTRIES,
@@ -54,7 +55,7 @@ _MAX_REMEMBERED_SOURCES = 512
 
 
 class RocketchatAdapter(
-    InboundMixin, MediaMixin, DdpTransportMixin, BasePlatformAdapter
+    ButtonsMixin, InboundMixin, MediaMixin, DdpTransportMixin, BasePlatformAdapter
 ):
     """Gateway adapter for Rocket.Chat (self-hosted).
 
@@ -369,6 +370,7 @@ class RocketchatAdapter(
         # Start DDP WebSocket in background.
         self._ws_task = asyncio.create_task(self._ws_loop())
         self._mark_connected()
+        self._retire_cards_task = asyncio.create_task(self._retire_leftover_cards())
         return True
 
     async def _resolve_typing_name(self, me: Dict[str, Any]) -> str:
@@ -723,6 +725,9 @@ class RocketchatAdapter(
         self, chat_id: str, message_id: str, content: str, *, finalize: bool = False
     ) -> SendResult:
         """Edit an existing message via chat.update."""
+        card_result = await self._maybe_edit_card(message_id, content)
+        if card_result is not None:
+            return card_result
         formatted = self._decorate_delegation_result(
             chat_id, self.format_message(content)
         )

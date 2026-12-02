@@ -659,6 +659,7 @@ _YAML_BRIDGE = (
     ("free_response_channels", "ROCKETCHAT_FREE_RESPONSE_CHANNELS", _csv_env),
     ("reply_mode", "ROCKETCHAT_REPLY_MODE", _lower_env),
     ("reactions", "ROCKETCHAT_REACTIONS", _lower_env),
+    ("buttons", "ROCKETCHAT_BUTTONS", _lower_env),
     ("topic_sync", "ROCKETCHAT_TOPIC_SYNC", _lower_env),
     ("ws_heartbeat_seconds", "ROCKETCHAT_WS_HEARTBEAT_SECONDS", str),
     ("inbound_max_concurrency", "ROCKETCHAT_INBOUND_MAX_CONCURRENCY", str),

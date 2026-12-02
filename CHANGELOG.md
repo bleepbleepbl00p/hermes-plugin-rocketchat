@@ -5,6 +5,20 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Tap-to-answer buttons for command-approval prompts (`approve` / `session` / `always` / `deny`)
+  and single-choice clarify questions (option numbers), via legacy message-attachment actions with
+  `msg_in_chat_window`. A press posts the word as the pressing user, so it takes the same
+  authorization and plain-text path as a typed reply; typed answers keep working. Multi-select
+  clarify questions keep the text prompt. Rocket.Chat cannot remove attachments with
+  `chat.update`, so answered or timed-out cards are re-posted without buttons and the card is
+  deleted; cards left over from a previous run are retired on connect (tracked per profile in
+  `<HERMES_HOME>/cache/rocketchat_open_cards.json`). Approval labels are kept short and each
+  clarify option gets its own attachment because the web client renders one attachment's buttons
+  in a single truncated row. `ROCKETCHAT_BUTTONS=false` (or `buttons: false`) restores the text
+  prompts.
+
 ## [1.5.2] - 2026-11-03
 
 ### Fixed
